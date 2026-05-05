@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{% if mode == "add" %}Add Cow{% else %}Edit Cow{% endif %}{% endblock %}
+
+{% block content %}
+    <h2>{% if mode == "add" %}Add Cow{% else %}Edit Cow {{ cow.tag_id }}{% endif %}</h2>
+
+    {% if errors %}
+        <ul class="errors">
+            {% for error in errors %}
+                <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post">
+        <p>
+            <label for="tag_id">Tag ID</label>
+            <input type="text"
+                   id="tag_id"
+                   name="tag_id"
+                   value="{{ cow.tag_id or '' }}"
+                   {% if mode == "edit" %}readonly{% else %}required{% endif %}>
+        </p>
+
+        <p>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" value="{{ cow.name or '' }}" required>
+        </p>
+
+        <p>
+            <label for="breed">Breed</label>
+            <select id="breed" name="breed" required>
+                <option value="">-- Select breed --</option>
+                {% for b in breeds %}
+                    <option value="{{ b }}" {% if cow.breed == b %}selected{% endif %}>{{ b }}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+        <p>
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" value="{{ cow.age if cow.age is not none else '' }}" min="1" step="1" required>
+        </p>
+
+        <p>
+            <label for="date_joined">Date Joined</label>
+            <input type="date" id="date_joined" name="date_joined" value="{{ cow.date_joined or '' }}" required>
+        </p>
+
+        <p>
+            <button type="submit">Save</button>
+            <a href="{{ url_for('list_cows') }}">Cancel</a>
+        </p>
+    </form>
+{% endblock %}

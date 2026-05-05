@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Cows{% endblock %}
+
+{% block content %}
+    <h2>Cow Registry</h2>
+
+    <p><a href="{{ url_for('add_cow_route') }}">Add Cow</a></p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Tag ID</th>
+                <th>Name</th>
+                <th>Breed</th>
+                <th>Age</th>
+                <th>Date Joined</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for cow in cows %}
+                <tr>
+                    <td>{{ cow.tag_id }}</td>
+                    <td><a href="{{ url_for('cow_profile_route', tag_id=cow.tag_id) }}">{{ cow.name }}</a></td>
+                    <td>{{ cow.breed }}</td>
+                    <td>{{ cow.age }}</td>
+                    <td>{{ cow.date_joined }}</td>
+                    <td>
+                        <a href="{{ url_for('edit_cow_route', tag_id=cow.tag_id) }}">Edit</a>
+                        <form method="post"
+                              action="{{ url_for('delete_cow_route', tag_id=cow.tag_id) }}"
+                              style="display:inline"
+                              onsubmit="return confirm('Delete cow {{ cow.tag_id }} and all her records?');">
+                            <button type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6">No cows yet. Click Add Cow to get started.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

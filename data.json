@@ -1,0 +1,29 @@
+{
+  "cows": [
+    {
+      "tag_id": "IE001",
+      "name": "Daisy",
+      "breed": "Jersey",
+      "age": 4,
+      "date_joined": "2022-03-12"
+    }
+  ],
+  "milking_sessions": [
+    {
+      "date": "2026-05-06",
+      "time": "17:33",
+      "yield_litres": 2.1,
+      "cow_id": "IE001",
+      "id": 1
+    }
+  ],
+  "health_events": [
+    {
+      "date": "2026-05-06",
+      "event_type": "Vet Visit",
+      "notes": "",
+      "cow_id": "IE001",
+      "id": 1
+    }
+  ]
+}

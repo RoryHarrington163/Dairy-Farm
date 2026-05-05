@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - {{ selected_dmy }}{% endblock %}
+
+{% block content %}
+    <h2>Dashboard</h2>
+
+    <form method="get" action="{{ url_for('dashboard_route') }}">
+        <label for="date">Date</label>
+        <input type="date" id="date" name="date" value="{{ selected_iso }}" max="{{ today_iso }}">
+        <button type="submit">Show</button>
+    </form>
+
+    <h3>Production for {{ selected_dmy }}</h3>
+    {% if session_count == 0 %}
+        <p>No milking sessions recorded for this date.</p>
+    {% else %}
+        <p>Total milk yield: {{ '%.1f'|format(total_litres) }} L</p>
+        <p>Cows milked: {{ cows_milked }}</p>
+    {% endif %}
+
+    <h3>Overdue for vet visit</h3>
+    {% if overdue %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Tag ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for c in overdue %}
+                    <tr>
+                        <td><a href="{{ url_for('cow_profile_route', tag_id=c.tag_id) }}">{{ c.tag_id }}</a></td>
+                        <td>{{ c.name }}</td>
+                        <td>
+                            {% if c.status == "overdue" %}
+                                Overdue by {{ c.days }} days
+                            {% else %}
+                                No vet history
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>All cows are up to date on vet visits.</p>
+    {% endif %}
+{% endblock %}
